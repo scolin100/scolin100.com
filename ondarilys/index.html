@@ -47,7 +47,7 @@ canvas { display:block; width:100%; height:100%; outline:none; touch-action:none
 </head>
 <body>
 <div id="fond" aria-hidden="true"></div>
-<nav id="coin"><a href="/">scolin100.com</a></nav>
+<nav id="coin"><a href="/">scolin100.com</a><a id="appli" href="android.html">Application Android</a></nav>
 <main id="cadre">
   <canvas id="unity-canvas" tabindex="-1" aria-label="Ondarilys"></canvas>
   <div id="attente">
@@ -71,7 +71,7 @@ canvas { display:block; width:100%; height:100%; outline:none; touch-action:none
   var $ = function (id) { return document.getElementById(id); };
   $('mot').textContent = T.charge;
   $('tourne').textContent = T.tourne;
-  
+  $('appli').textContent = T.appli;
   function deux(id, haut, bas) { var p = document.createElement('small'); p.textContent = bas; $(id).textContent = haut; $(id).appendChild(p); }
   deux('choix-appli', T.appli, T.appliPlus);
   deux('choix-ici', T.ici, T.iciPlus);
@@ -114,7 +114,7 @@ canvas { display:block; width:100%; height:100%; outline:none; touch-action:none
   // Le choix ne se pose qu'une fois : ensuite, le jeu s'ouvre tout de suite.
   var garde = 'ondarilys.navigateur', deja = true;
   try { deja = !!localStorage.getItem(garde); } catch (e) { }
-  if (true) lancer();
+  if (!/Android/i.test(navigator.userAgent)) lancer();
   else if (deja) { $('attente').classList.add('rappel'); lancer(); }
   else {
     $('attente').classList.add('choisir');

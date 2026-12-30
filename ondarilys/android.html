@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ondarilys pour Android</title>
+<meta name="description" content="Télécharge Ondarilys pour ton téléphone Android.">
+<meta name="theme-color" content="#0E0A22">
+<link rel="icon" href="icone.png" type="image/png">
+<style>
+* { box-sizing:border-box; margin:0; }
+body { min-height:100vh; padding:32px 24px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px; font:500 17px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; color:#F3EEFF;
+  background:linear-gradient(rgba(14,10,34,.72), rgba(14,10,34,.92)), url(fond.webp) center/cover fixed #0E0A22; }
+img { image-rendering:pixelated; }
+.logo { width:min(84vw, 420px); height:auto; }
+main { display:flex; flex-direction:column; align-items:center; gap:24px; width:min(100%, 440px); }
+.gros { display:block; width:100%; padding:16px 18px; font-size:20px; font-weight:700; line-height:1.3; text-align:center; text-decoration:none; border-radius:12px; color:#2A1602; background:#F8A83C; box-shadow:0 5px 0 #A9661A; }
+.gros small { display:block; font-size:14px; font-weight:500; }
+.gros:active { transform:translateY(3px); box-shadow:none; }
+a:focus-visible { outline:3px solid #F3EEFF; outline-offset:3px; }
+ol { width:100%; padding-left:1.4em; display:grid; gap:10px; }
+li::marker { color:#F8A83C; font-weight:700; }
+.qr { display:none; align-items:center; gap:18px; width:100%; }
+.qr img { width:120px; height:120px; border-radius:8px; background:#fff; }
+@media (hover:hover) and (pointer:fine) { .qr { display:flex; } }
+.lien { color:#BFD8FF; }
+[lang=en] .fr, [lang=fr] .en { display:none; }
+</style>
+</head>
+<body>
+<img class="logo" src="logo.png" width="488" height="118" alt="Ondarilys">
+<main>
+  <a class="gros" href="Ondarilys-0.13.2.apk" download>
+    <span class="fr">Télécharger pour Android</span><span class="en">Download for Android</span>
+    <small class="fr">Version 0.13.2, 58 Mo. Android 7.1 ou plus récent.</small><small class="en">Version 0.13.2, 58 MB. Android 7.1 or later.</small>
+  </a>
+  <div class="qr">
+    <img src="qr-android.png" alt="">
+    <p class="fr">Sur ordinateur ? Vise ce code avec ton téléphone Android, puis choisis « Application Android ».</p>
+    <p class="en">On a computer? Scan this code with your Android phone, then choose “Android app”.</p>
+  </div>
+  <ol class="fr">
+    <li>Quand le téléchargement est fini, ouvre le fichier.</li>
+    <li>Ton téléphone demande si tu fais confiance à cette source : c'est normal, le jeu n'est pas encore sur Google Play. Autorise-la, puis installe.</li>
+    <li>Déjà un compte ? Touche « J'ai un compte » : tu retrouves ta partie avec ton pseudo et ton mot de passe.</li>
+  </ol>
+  <ol class="en">
+    <li>When the download is finished, open the file.</li>
+    <li>Your phone asks whether you trust this source: that is expected, the game is not on Google Play yet. Allow it, then install.</li>
+    <li>Already have an account? Use your name and password to get your game back.</li>
+  </ol>
+  <a class="lien" href="./"><span class="fr">Jouer dans le navigateur</span><span class="en">Play in the browser</span></a>
+</main>
+<script>document.documentElement.lang = /^fr/i.test(navigator.language || 'fr') ? 'fr' : 'en';</script>
+</body>
+</html>
