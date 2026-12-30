@@ -24,10 +24,22 @@ canvas { display:block; width:100%; height:100%; outline:none; touch-action:none
 #barre { width:min(76%, 340px); height:16px; padding:3px; border:2px solid #F3EEFF; border-radius:9px; background:#0E0A22; }
 #plein { height:100%; width:0; border-radius:4px; background:#F8A83C; transition:width .2s linear; }
 #mot { max-width:32ch; min-height:3em; text-shadow:0 2px 0 #0E0A22; }
-#retour { position:fixed; top:16px; left:16px; padding:10px 14px; color:#F3EEFF; background:rgba(14,10,34,.7); border-radius:10px; text-decoration:none; font-weight:600; }
-#retour:hover, #retour:focus-visible { background:#F8A83C; color:#0E0A22; }
+#coin { position:fixed; top:16px; left:16px; display:flex; flex-direction:column; align-items:flex-start; gap:8px; }
+#coin a { padding:10px 14px; color:#F3EEFF; background:rgba(14,10,34,.7); border-radius:10px; text-decoration:none; font-weight:600; }
+#coin a:hover, #coin a:focus-visible { background:#F8A83C; color:#0E0A22; }
 /* Sur téléphone, l'écran est au jeu. */
-@media (max-aspect-ratio:3/4) { #retour, #fond { display:none; } #cadre { width:100vw; } }
+@media (max-aspect-ratio:3/4) { #coin, #fond { display:none; } #cadre { width:100vw; } }
+/* Sur Android, la première fois : l'application ou le navigateur. */
+#choix { display:none; flex-direction:column; gap:14px; width:min(84%, 340px); }
+.gros { display:block; width:100%; padding:14px 18px; font:inherit; font-size:18px; font-weight:700; line-height:1.3; text-align:center; text-decoration:none; cursor:pointer;
+  border:0; border-radius:12px; color:#2A1602; background:#F8A83C; box-shadow:0 5px 0 #A9661A; }
+.gros small { display:block; font-size:14px; font-weight:500; }
+.gros.calme { color:#F3EEFF; background:#5C5496; box-shadow:0 5px 0 #363063; }
+.gros:active { transform:translateY(3px); box-shadow:none; }
+.gros:focus-visible { outline:3px solid #F3EEFF; outline-offset:3px; }
+#attente.choisir #choix, #attente.rappel #choix { display:flex; }
+#attente.rappel #choix-ici { display:none; }
+#attente.choisir #barre, #attente.choisir #mot { display:none; }
 /* Trop bas pour le jeu : un téléphone couché, ou une fenêtre très petite. */
 #tourne { display:none; position:fixed; inset:0; place-items:center; padding:24px; text-align:center; font-size:20px; background:#0E0A22; }
 @media (max-height:479px) and (orientation:landscape) { #tourne { display:grid; } }
@@ -35,13 +47,17 @@ canvas { display:block; width:100%; height:100%; outline:none; touch-action:none
 </head>
 <body>
 <div id="fond" aria-hidden="true"></div>
-<a id="retour" href="/">scolin100.com</a>
+<nav id="coin"><a href="/">scolin100.com</a></nav>
 <main id="cadre">
   <canvas id="unity-canvas" tabindex="-1" aria-label="Ondarilys"></canvas>
   <div id="attente">
     <img src="logo.png" width="488" height="118" alt="Ondarilys">
     <div id="barre" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="plein"></div></div>
     <p id="mot" role="status"></p>
+    <div id="choix">
+      <a class="gros" id="choix-appli" href="android.html"></a>
+      <button class="gros calme" id="choix-ici" type="button"></button>
+    </div>
   </div>
 </main>
 <p id="tourne"></p>
@@ -49,12 +65,16 @@ canvas { display:block; width:100%; height:100%; outline:none; touch-action:none
 (function () {
   var fr = /^fr/i.test(navigator.language || 'fr');
   var T = fr
-    ? { charge: 'Chargement… Le premier est le plus long.', ouvre: 'Le jeu s\'ouvre…', panne: 'Le jeu n\'a pas pu s\'ouvrir. Recharge la page, ou essaie avec un autre navigateur.', tourne: 'Remets ton téléphone debout pour jouer.', vieux: 'Ce navigateur ne peut pas faire tourner le jeu. Essaie avec une version récente de Chrome, Edge, Firefox ou Safari.' }
-    : { charge: 'Loading… The first time takes the longest.', ouvre: 'Opening the game…', panne: 'The game could not start. Reload the page, or try another browser.', tourne: 'Hold your phone upright to play.', vieux: 'This browser cannot run the game. Try a recent version of Chrome, Edge, Firefox or Safari.' };
+    ? { charge: 'Chargement… Le premier est le plus long.', ouvre: 'Le jeu s\'ouvre…', panne: 'Le jeu n\'a pas pu s\'ouvrir. Recharge la page, ou essaie avec un autre navigateur.', tourne: 'Remets ton téléphone debout pour jouer.', appli: 'Application Android', appliPlus: 'à installer sur ton téléphone', ici: 'Jouer ici', iciPlus: 'dans le navigateur, sans rien installer', vieux: 'Ce navigateur ne peut pas faire tourner le jeu. Essaie avec une version récente de Chrome, Edge, Firefox ou Safari.' }
+    : { charge: 'Loading… The first time takes the longest.', ouvre: 'Opening the game…', panne: 'The game could not start. Reload the page, or try another browser.', tourne: 'Hold your phone upright to play.', appli: 'Android app', appliPlus: 'to install on your phone', ici: 'Play here', iciPlus: 'in the browser, nothing to install', vieux: 'This browser cannot run the game. Try a recent version of Chrome, Edge, Firefox or Safari.' };
   document.documentElement.lang = fr ? 'fr' : 'en';
   var $ = function (id) { return document.getElementById(id); };
   $('mot').textContent = T.charge;
   $('tourne').textContent = T.tourne;
+  
+  function deux(id, haut, bas) { var p = document.createElement('small'); p.textContent = bas; $(id).textContent = haut; $(id).appendChild(p); }
+  deux('choix-appli', T.appli, T.appliPlus);
+  deux('choix-ici', T.ici, T.iciPlus);
 
   function arret(texte) { $('attente').classList.remove('fini'); $('barre').hidden = true; $('barre').style.display = 'none'; $('mot').textContent = texte; }
 
@@ -62,13 +82,13 @@ canvas { display:block; width:100%; height:100%; outline:none; touch-action:none
 
   var config = {
     arguments: [],
-    dataUrl: 'Build/f2ba6430d1f09dfd173a9ee40569d2b8.data.unityweb',
+    dataUrl: 'Build/15f88b7c424971350499ebd41d8e2400.data.unityweb',
     frameworkUrl: 'Build/8f8414d0d5872f6c8b3f9e31f815c39a.framework.js.unityweb',
-    codeUrl: 'Build/fba264c705b0e006428066b893fe9577.wasm.unityweb',
+    codeUrl: 'Build/d979905d29684a2400a237f2711057af.wasm.unityweb',
     streamingAssetsUrl: 'StreamingAssets',
     companyName: "DefaultCompany",
     productName: "Ondarilys",
-    productVersion: "0.13.0",
+    productVersion: "0.13.1",
     // La partie est écrite dans le navigateur dès que le jeu l'enregistre.
     autoSyncPersistentDataPath: true,
     // Un écran très fin n'a pas besoin de plus : le dessin est en gros pixels.
@@ -77,7 +97,7 @@ canvas { display:block; width:100%; height:100%; outline:none; touch-action:none
   };
 
   var s = document.createElement('script');
-  s.src = 'Build/705a0265c66f4f028d797619539e6871.loader.js';
+  s.src = 'Build/e0b1e69bcf9073f9773d1cc42ef4e9aa.loader.js';
   s.onerror = function () { arret(T.panne); };
   s.onload = function () {
     createUnityInstance($('unity-canvas'), config, function (p) {
@@ -90,7 +110,16 @@ canvas { display:block; width:100%; height:100%; outline:none; touch-action:none
       $('unity-canvas').focus();
     }).catch(function (e) { console.error(e); arret(T.panne); });
   };
-  document.body.appendChild(s);
+  function lancer() { $('attente').classList.remove('choisir'); document.body.appendChild(s); }
+  // Le choix ne se pose qu'une fois : ensuite, le jeu s'ouvre tout de suite.
+  var garde = 'ondarilys.navigateur', deja = true;
+  try { deja = !!localStorage.getItem(garde); } catch (e) { }
+  if (true) lancer();
+  else if (deja) { $('attente').classList.add('rappel'); lancer(); }
+  else {
+    $('attente').classList.add('choisir');
+    $('choix-ici').onclick = function () { try { localStorage.setItem(garde, '1'); } catch (e) { } lancer(); };
+  }
   $('unity-canvas').addEventListener('contextmenu', function (e) { e.preventDefault(); });
 })();
 </script>
