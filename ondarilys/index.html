@@ -62,13 +62,13 @@ canvas { display:block; width:100%; height:100%; outline:none; touch-action:none
 
   var config = {
     arguments: [],
-    dataUrl: 'Build/6b3ddb8466dda8edcf765616605f63ee.data.unityweb',
-    frameworkUrl: 'Build/e4cf20393793625d87b971585d196483.framework.js.unityweb',
-    codeUrl: 'Build/1666dd4beaf33cb9441a9a1ae3e93300.wasm.unityweb',
+    dataUrl: 'Build/f2ba6430d1f09dfd173a9ee40569d2b8.data.unityweb',
+    frameworkUrl: 'Build/8f8414d0d5872f6c8b3f9e31f815c39a.framework.js.unityweb',
+    codeUrl: 'Build/fba264c705b0e006428066b893fe9577.wasm.unityweb',
     streamingAssetsUrl: 'StreamingAssets',
     companyName: "DefaultCompany",
     productName: "Ondarilys",
-    productVersion: "0.12.1",
+    productVersion: "0.13.0",
     // La partie est écrite dans le navigateur dès que le jeu l'enregistre.
     autoSyncPersistentDataPath: true,
     // Un écran très fin n'a pas besoin de plus : le dessin est en gros pixels.
@@ -77,7 +77,7 @@ canvas { display:block; width:100%; height:100%; outline:none; touch-action:none
   };
 
   var s = document.createElement('script');
-  s.src = 'Build/1045ee82d1897646536c22e6a1b94e6e.loader.js';
+  s.src = 'Build/705a0265c66f4f028d797619539e6871.loader.js';
   s.onerror = function () { arret(T.panne); };
   s.onload = function () {
     createUnityInstance($('unity-canvas'), config, function (p) {
