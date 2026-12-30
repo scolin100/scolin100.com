@@ -70,9 +70,23 @@ h1 { font:800 clamp(38px,5.4vw,80px)/1 var(--titre); letter-spacing:-.045em; }
 .vue { display:block; border-radius:18px; overflow:hidden; border:5px solid var(--orange); }
 .vue video { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; background:var(--bleu); }
 .ondarilys video { aspect-ratio:4/3; }
+button { font:inherit; color:inherit; cursor:pointer; }
+button:focus-visible { outline:3px solid #fff; outline-offset:4px; }
+button.vue { position:relative; width:100%; padding:0; background:none; }
+.son { position:absolute; left:14px; bottom:14px; display:flex; align-items:center; gap:10px; padding:10px 16px 10px 13px; border-radius:10px; background:var(--nuit); color:#fff; font-weight:700; font-size:16px; line-height:1.25; transition:background .14s, color .14s; }
+.son svg { width:18px; height:18px; flex:none; color:var(--orange); }
+.vue:hover .son { background:var(--orange); color:var(--nuit); }
+.vue:hover .son svg { color:inherit; }
+.suite { display:block; text-decoration:none; }
+#trailer { margin:auto; padding:0; border:0; width:min(94vw, 1080px, calc((100vh - 150px) * 4 / 3)); max-width:none; max-height:none; background:none; color:#fff; overflow:visible; }
+#trailer::backdrop { background:rgba(8,20,38,.96); }
+#film { display:block; width:100%; height:auto; aspect-ratio:4/3; border-radius:16px; background:#0E0A22; }
+.apres { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-bottom:8px; }
+#fermer { margin-top:20px; padding:13px 22px; border:2px solid #5F87B4; border-radius:14px; background:none; font-weight:700; }
+#fermer:hover { border-color:#fff; }
 /* même bouton orange que « TIRER » sur le site de la roulette */
-.tirer { display:inline-block; margin-top:20px; padding:15px 28px; border-radius:14px; background:var(--orange); color:var(--nuit); font:700 17px/1.2 var(--titre); letter-spacing:-.02em; box-shadow:0 5px 0 var(--ombre); transition:transform .14s ease-out, box-shadow .14s ease-out; }
-.jeu:hover .tirer { transform:translateY(3px); box-shadow:0 2px 0 var(--ombre); }
+.tirer { display:inline-block; text-decoration:none; margin-top:20px; padding:15px 28px; border-radius:14px; background:var(--orange); color:var(--nuit); font:700 17px/1.2 var(--titre); letter-spacing:-.02em; box-shadow:0 5px 0 var(--ombre); transition:transform .14s ease-out, box-shadow .14s ease-out; }
+a.jeu:hover .tirer, .suite:hover .tirer, a.tirer:hover { transform:translateY(3px); box-shadow:0 2px 0 var(--ombre); }
 .jeu h2 { margin-top:18px; font:700 clamp(22px,2.6vw,36px)/1.15 var(--titre); letter-spacing:-.03em; }
 .jeu p { margin-top:8px; color:#C9DCF0; max-width:46ch; text-wrap:balance; }
 .reseaux { list-style:none; margin-top:clamp(36px,6vh,60px); padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border-top:2px solid #24487A; }
@@ -89,7 +103,6 @@ footer p { max-width:90ch; }
   .accueil { gap:30px; align-content:center; }
   .scene { order:-1; }
   .jeux { gap:48px; }
-  .ondarilys video { aspect-ratio:16/9; object-position:50% 62%; }
   .reseaux { grid-template-columns:minmax(0,1fr); }
   .reseaux a { grid-template-columns:26px 1fr auto; padding:15px 4px; border-bottom:2px solid #24487A; }
   .reseaux svg { grid-row:auto; }
@@ -126,6 +139,11 @@ footer p { max-width:90ch; }
   </div>
 </main>
 
+<dialog id="trailer" aria-label="Trailer d'Ondarilys">
+  <video id="film" poster="img/ondarilys-trailer.jpg" width="1080" height="810" controls playsinline preload="none"><source src="img/ondarilys-trailer.mp4" type="video/mp4"></video>
+  <div class="apres"><a class="tirer" href="ondarilys/">Essayer le jeu</a><button id="fermer" type="button">Fermer</button></div>
+</dialog>
+
 <section class="liens" aria-label="Mes jeux et mes autres liens">
   <div class="cadre">
     <div class="jeux">
@@ -135,12 +153,17 @@ footer p { max-width:90ch; }
         <p>Mon site : tire un Pokémon au hasard, remplis ton Pokédex et tente le shiny.</p>
         <span class="tirer">Lancer la roulette</span>
       </a>
-      <a class="jeu ondarilys" href="ondarilys/">
-        <span class="vue"><video src="img/ondarilys.mp4" poster="img/ondarilys.jpg" width="720" height="540" muted loop autoplay playsinline aria-hidden="true"></video></span>
-        <h2>Ondarilys</h2>
-        <p>Mon jeu en cours de création : capte des Ondelins et combats à deux contre deux.</p>
-        <span class="tirer">Essayer le jeu</span>
-      </a>
+      <div class="jeu ondarilys">
+        <button class="vue" id="voir" type="button" aria-haspopup="dialog">
+          <video id="apercu" src="img/ondarilys-apercu.mp4" poster="img/ondarilys-trailer.jpg" width="720" height="540" muted loop autoplay playsinline aria-hidden="true"></video>
+          <span class="son"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3.6v16.8a1 1 0 0 0 1.5.86l14-8.4a1 1 0 0 0 0-1.72l-14-8.4A1 1 0 0 0 6 3.6z"/></svg>Voir le trailer avec le son</span>
+        </button>
+        <a class="suite" href="ondarilys/">
+          <h2>Ondarilys</h2>
+          <p>Mon jeu en cours de création : capte des Ondelins et combats à deux contre deux.</p>
+          <span class="tirer">Essayer le jeu</span>
+        </a>
+      </div>
     </div>
     <ul class="reseaux">
         <li><a href="https://www.youtube.com/@scolin100"><svg aria-hidden="true"><use href="#i-youtube"/></svg>YouTube <small>@scolin100</small></a></li>
@@ -202,7 +225,18 @@ footer p { max-width:90ch; }
     });
   }
 
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.vue video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+
+  // Le trailer : muet et en boucle dans la page, en grand et avec le son quand on le demande.
+  var film = $('film'), boite = $('trailer'), reduit = $('apercu'), bougeait = false;
+  $('voir').addEventListener('click', function () {
+    bougeait = !reduit.paused; reduit.pause();
+    boite.showModal(); film.currentTime = 0;
+    var p = film.play(); if (p) p.catch(function () {});   // refusé par le navigateur : les commandes restent là
+  });
+  $('fermer').addEventListener('click', function () { boite.close(); });
+  boite.addEventListener('click', function (e) { if (e.target === boite) boite.close(); });
+  boite.addEventListener('close', function () { film.pause(); if (bougeait) reduit.play().catch(function () {}); });
 
   verifier();
   setInterval(verifier, 90000);
