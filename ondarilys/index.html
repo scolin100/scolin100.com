@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Ondarilys</title>
+<meta name="description" content="Ondarilys, version d'essai dans le navigateur : capte des Ondelins et livre des combats à deux contre deux.">
+<meta name="theme-color" content="#0E0A22">
+<link rel="icon" href="icone.png" type="image/png">
+<link rel="apple-touch-icon" href="icone.png">
+<style>
+* { box-sizing:border-box; margin:0; }
+html, body { height:100%; overflow:hidden; background:#0E0A22; overscroll-behavior:none; }
+body { display:grid; place-items:center; font:500 16px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; color:#F3EEFF; }
+/* Sur ordinateur, le titre du jeu, agrandi et assombri, habille les côtés. */
+#fond { position:fixed; inset:0; background:url(fond.webp) center/cover; image-rendering:pixelated; filter:brightness(.32) saturate(.8); }
+/* Le jeu garde la forme d'un téléphone. */
+#cadre { position:relative; width:min(100vw, calc(100vh * 9 / 16)); height:100vh; width:min(100vw, calc(100dvh * 9 / 16)); height:100dvh; background:#0E0A22; overflow:hidden; }
+canvas { display:block; width:100%; height:100%; outline:none; touch-action:none; -webkit-tap-highlight-color:transparent; user-select:none; }
+#attente { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px; padding:24px; text-align:center;
+  background:linear-gradient(rgba(14,10,34,.25), rgba(14,10,34,.85)), url(fond.webp) center/cover; image-rendering:pixelated; transition:opacity .4s ease-out; }
+#attente.fini { opacity:0; pointer-events:none; }
+#attente img { width:min(84%, 420px); height:auto; }
+#barre { width:min(76%, 340px); height:16px; padding:3px; border:2px solid #F3EEFF; border-radius:9px; background:#0E0A22; }
+#plein { height:100%; width:0; border-radius:4px; background:#F8A83C; transition:width .2s linear; }
+#mot { max-width:32ch; min-height:3em; text-shadow:0 2px 0 #0E0A22; }
+#retour { position:fixed; top:16px; left:16px; padding:10px 14px; color:#F3EEFF; background:rgba(14,10,34,.7); border-radius:10px; text-decoration:none; font-weight:600; }
+#retour:hover, #retour:focus-visible { background:#F8A83C; color:#0E0A22; }
+/* Sur téléphone, l'écran est au jeu. */
+@media (max-aspect-ratio:3/4) { #retour, #fond { display:none; } #cadre { width:100vw; } }
+/* Trop bas pour le jeu : un téléphone couché, ou une fenêtre très petite. */
+#tourne { display:none; position:fixed; inset:0; place-items:center; padding:24px; text-align:center; font-size:20px; background:#0E0A22; }
+@media (max-height:479px) and (orientation:landscape) { #tourne { display:grid; } }
+</style>
+</head>
+<body>
+<div id="fond" aria-hidden="true"></div>
+<a id="retour" href="/">scolin100.com</a>
+<main id="cadre">
+  <canvas id="unity-canvas" tabindex="-1" aria-label="Ondarilys"></canvas>
+  <div id="attente">
+    <img src="logo.png" width="488" height="118" alt="Ondarilys">
+    <div id="barre" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="plein"></div></div>
+    <p id="mot" role="status"></p>
+  </div>
+</main>
+<p id="tourne"></p>
+<script>
+(function () {
+  var fr = /^fr/i.test(navigator.language || 'fr');
+  var T = fr
+    ? { charge: 'Chargement… Le premier est le plus long.', ouvre: 'Le jeu s\'ouvre…', panne: 'Le jeu n\'a pas pu s\'ouvrir. Recharge la page, ou essaie avec un autre navigateur.', tourne: 'Remets ton téléphone debout pour jouer.', vieux: 'Ce navigateur ne peut pas faire tourner le jeu. Essaie avec une version récente de Chrome, Edge, Firefox ou Safari.' }
+    : { charge: 'Loading… The first time takes the longest.', ouvre: 'Opening the game…', panne: 'The game could not start. Reload the page, or try another browser.', tourne: 'Hold your phone upright to play.', vieux: 'This browser cannot run the game. Try a recent version of Chrome, Edge, Firefox or Safari.' };
+  document.documentElement.lang = fr ? 'fr' : 'en';
+  var $ = function (id) { return document.getElementById(id); };
+  $('mot').textContent = T.charge;
+  $('tourne').textContent = T.tourne;
+
+  function arret(texte) { $('attente').classList.remove('fini'); $('barre').hidden = true; $('barre').style.display = 'none'; $('mot').textContent = texte; }
+
+  if (!window.WebAssembly || !document.createElement('canvas').getContext('webgl2')) return arret(T.vieux);
+
+  var config = {
+    arguments: [],
+    dataUrl: 'Build/6b3ddb8466dda8edcf765616605f63ee.data.unityweb',
+    frameworkUrl: 'Build/e4cf20393793625d87b971585d196483.framework.js.unityweb',
+    codeUrl: 'Build/1666dd4beaf33cb9441a9a1ae3e93300.wasm.unityweb',
+    streamingAssetsUrl: 'StreamingAssets',
+    companyName: "DefaultCompany",
+    productName: "Ondarilys",
+    productVersion: "0.12.1",
+    // La partie est écrite dans le navigateur dès que le jeu l'enregistre.
+    autoSyncPersistentDataPath: true,
+    // Un écran très fin n'a pas besoin de plus : le dessin est en gros pixels.
+    devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
+    showBanner: function (texte, type) { if (type === 'error') { console.error(texte); arret(T.panne); } else console.warn(texte); }
+  };
+
+  var s = document.createElement('script');
+  s.src = 'Build/1045ee82d1897646536c22e6a1b94e6e.loader.js';
+  s.onerror = function () { arret(T.panne); };
+  s.onload = function () {
+    createUnityInstance($('unity-canvas'), config, function (p) {
+      $('plein').style.width = Math.round(p * 100) + '%';
+      $('barre').setAttribute('aria-valuenow', Math.round(p * 100));
+      if (p >= .9) $('mot').textContent = T.ouvre;
+    }).then(function (jeu) {
+      window.jeu = jeu;
+      $('attente').classList.add('fini');
+      $('unity-canvas').focus();
+    }).catch(function (e) { console.error(e); arret(T.panne); });
+  };
+  document.body.appendChild(s);
+  $('unity-canvas').addEventListener('contextmenu', function (e) { e.preventDefault(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scolin100 | Twitch et liens</title>
+<meta name="description" content="Le live Twitch de scolin100, La Roulette Pokémon et tous ses liens.">
+<link rel="canonical" href="https://scolin100.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://scolin100.com/">
+<meta property="og:title" content="scolin100">
+<meta property="og:description" content="Le live Twitch, La Roulette Pokémon et tous les liens.">
+<meta property="og:image" content="https://scolin100.com/img/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F9923F">
+<link rel="icon" href="img/icone-48.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Unbounded:wght@700;800&display=swap">
+<style>
+/* Toutes les couleurs viennent du logo : fond orange, S bleu, arêtes claire et sombre, ombre brune. */
+:root {
+  --orange:#F9923F; --ombre:#B8621C;
+  --bleu:#4684BE; --clair:#8DBBE6; --arete:#1D4B86; --nuit:#102C50;
+  --titre:Unbounded, "Trebuchet MS", system-ui, sans-serif;
+  --texte:Figtree, system-ui, "Segoe UI", sans-serif;
+  --bord:clamp(20px, 5vw, 72px);
+}
+* { box-sizing:border-box; margin:0; }
+html { background:var(--nuit); -webkit-text-size-adjust:100%; }
+body { font:500 18px/1.55 var(--texte); color:var(--nuit); background:var(--orange); min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; }
+a { color:inherit; }
+a:focus-visible { outline:3px solid #fff; outline-offset:4px; }
+[hidden] { display:none !important; }
+.cadre { width:100%; max-width:1320px; margin:0 auto; padding-inline:var(--bord); }
+
+/* ---------- Accueil ---------- */
+.accueil { flex:1; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(32px,5vw,80px); align-items:center; padding-block:clamp(36px,6vh,80px); }
+h1 { font:800 clamp(38px,5.4vw,80px)/1 var(--titre); letter-spacing:-.045em; }
+.bio { margin-top:22px; max-width:30ch; font-size:clamp(18px,1.6vw,22px); line-height:1.45; text-wrap:pretty; }
+.etat { display:flex; align-items:center; gap:14px; margin:clamp(28px,4vh,44px) 0 18px; font-weight:700; }
+/* le losange penché du logo sert de voyant : vide hors ligne, plein en direct */
+.voyant { flex:none; width:24px; height:14px; margin-left:4px; border:3px solid var(--arete); border-radius:4px; transform:skewX(28deg); }
+
+.bouton { position:relative; isolation:isolate; display:inline-flex; align-items:center; gap:14px; padding:20px 42px 20px 40px; color:#fff; font:700 20px/1.2 var(--titre); letter-spacing:-.02em; text-decoration:none; }
+.bouton::before { content:""; position:absolute; inset:0; z-index:-1; border-radius:16px; transform:skewX(14deg); background:var(--bleu);
+  box-shadow:inset 3px 3px 0 var(--clair), inset -4px -5px 0 var(--arete), 8px 9px 0 var(--ombre); transition:transform .14s ease-out, box-shadow .14s ease-out; }
+.bouton svg { width:24px; height:24px; flex:none; }
+.bouton:hover::before { transform:translate(3px,3px) skewX(14deg); box-shadow:inset 3px 3px 0 var(--clair), inset -4px -5px 0 var(--arete), 5px 6px 0 var(--ombre); }
+.bouton:active::before { transform:translate(7px,8px) skewX(14deg); box-shadow:inset 3px 3px 0 var(--clair), inset -4px -5px 0 var(--arete), 1px 1px 0 var(--ombre); }
+
+.grand-s { justify-self:center; width:min(100%,460px,58vh); height:auto; filter:drop-shadow(16px 15px 0 var(--ombre)); }
+.ecran { position:relative; display:block; aspect-ratio:16/9; border-radius:20px; background:var(--nuit) center/cover; border:7px solid var(--bleu);
+  box-shadow:0 0 0 3px var(--clair), 3px 4px 0 4px var(--arete), 15px 16px 0 2px var(--ombre); }
+#lecteur { position:absolute; inset:0; border-radius:12px; overflow:hidden; }
+#lecteur iframe { display:block; width:100%; height:100%; border:0; }
+
+/* En direct : le lecteur prend la place du S, en plus large */
+.direct .accueil { grid-template-columns:minmax(0,5fr) minmax(0,8fr); }
+.direct h1 { font-size:clamp(34px,3.9vw,58px); }
+.direct .voyant { background:var(--arete); animation:pouls 1.8s ease-in-out infinite; }
+@keyframes pouls { 50% { opacity:.35; } }
+
+/* ---------- Liens ---------- */
+.liens { background:var(--nuit); color:#fff; padding-block:clamp(36px,6vh,64px) 28px; }
+/* Même hauteur d'image pour tous : la roulette est en 16/9, donc plus large que les autres. */
+.jeux { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,3fr); gap:clamp(28px,4vw,56px); align-items:start; }
+.jeu { display:block; text-decoration:none; }
+.vue { display:block; border-radius:18px; overflow:hidden; border:5px solid var(--orange); }
+.vue video { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; background:var(--bleu); }
+.ondarilys video { aspect-ratio:4/3; }
+/* même bouton orange que « TIRER » sur le site de la roulette */
+.tirer { display:inline-block; margin-top:20px; padding:15px 28px; border-radius:14px; background:var(--orange); color:var(--nuit); font:700 17px/1.2 var(--titre); letter-spacing:-.02em; box-shadow:0 5px 0 var(--ombre); transition:transform .14s ease-out, box-shadow .14s ease-out; }
+.jeu:hover .tirer { transform:translateY(3px); box-shadow:0 2px 0 var(--ombre); }
+.jeu h2 { margin-top:18px; font:700 clamp(22px,2.6vw,36px)/1.15 var(--titre); letter-spacing:-.03em; }
+.jeu p { margin-top:8px; color:#C9DCF0; max-width:46ch; text-wrap:balance; }
+.reseaux { list-style:none; margin-top:clamp(36px,6vh,60px); padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border-top:2px solid #24487A; }
+.reseaux a { display:grid; grid-template-columns:26px 1fr; align-items:center; column-gap:14px; padding:22px 4px; text-decoration:none; font-weight:700; font-size:18px; line-height:1.25; transition:color .14s; }
+.reseaux svg { grid-row:span 2; width:26px; height:26px; color:var(--orange); }
+.reseaux small { font:500 15px/1.3 var(--texte); color:#A9C6E3; }
+.reseaux a:hover { color:var(--orange); }
+footer { margin-top:clamp(32px,5vh,52px); font-size:14px; line-height:1.6; color:#A9C6E3; }
+footer p { max-width:90ch; }
+
+@media (max-width:1100px) { .bouton { padding:18px 32px 18px 30px; gap:12px; font-size:16.5px; } .bouton svg { width:21px; height:21px; } }
+@media (max-width:860px) {
+  .accueil, .direct .accueil, .jeux { grid-template-columns:minmax(0,1fr); }
+  .accueil { gap:30px; align-content:center; }
+  .scene { order:-1; }
+  .jeux { gap:48px; }
+  .ondarilys video { aspect-ratio:16/9; object-position:50% 62%; }
+  .reseaux { grid-template-columns:minmax(0,1fr); }
+  .reseaux a { grid-template-columns:26px 1fr auto; padding:15px 4px; border-bottom:2px solid #24487A; }
+  .reseaux svg { grid-row:auto; }
+  .reseaux li:last-child a { border-bottom:0; }
+  .grand-s { display:block; width:min(52vw,230px); margin-left:0; filter:drop-shadow(9px 9px 0 var(--ombre)); }
+  h1, .direct h1 { font-size:clamp(36px,11.4vw,68px); }
+  .etat { margin-top:24px; }
+  .ecran { border-width:4px; border-radius:14px; box-shadow:0 0 0 2px var(--clair), 2px 3px 0 3px var(--arete), 8px 9px 0 2px var(--ombre); }
+  #lecteur { border-radius:9px; }
+}
+@media (prefers-reduced-motion:reduce) { *, *::before { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-twitch" viewBox="0 0 24 24"><path fill="currentColor" d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0 1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12z"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="1.6" y="1.6" width="20.8" height="20.8" rx="5.8"/><circle cx="12" cy="12" r="4.9"/></g><circle cx="17.9" cy="6.1" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932zM17.61 20.644h2.039L6.486 3.24H4.298z"/></symbol>
+  <symbol id="i-don" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21.6 10.5 20.2C5 15.2 1.6 12.1 1.6 8.1 1.6 5 4 2.6 7.1 2.6c1.8 0 3.6.9 4.9 2.3 1.3-1.4 3.1-2.3 4.9-2.3 3.1 0 5.5 2.4 5.5 5.5 0 4-3.4 7.1-8.9 12.1z"/></symbol>
+</svg>
+
+<main class="cadre accueil">
+  <div>
+    <h1>scolin100</h1>
+    <p class="bio">Des streams très irréguliers sur divers jeux, en fonction de mes envies.</p>
+    <p class="etat" role="status"><i class="voyant" aria-hidden="true"></i><span id="etat">Pas de live en ce moment</span></p>
+    <a class="bouton" href="https://www.twitch.tv/scolin100"><svg aria-hidden="true"><use href="#i-twitch"/></svg><span id="action">Voir ma chaîne Twitch</span></a>
+  </div>
+  <div class="scene">
+    <img class="grand-s" id="logo" src="img/s.webp" width="720" height="722" alt="">
+    <div class="ecran" id="ecran" hidden><div id="lecteur"></div></div>
+  </div>
+</main>
+
+<section class="liens" aria-label="Mes jeux et mes autres liens">
+  <div class="cadre">
+    <div class="jeux">
+      <a class="jeu" href="https://laroulettepokemon.stream/">
+        <span class="vue"><video src="img/roulette.mp4" poster="img/roulette.jpg" width="960" height="540" muted loop autoplay playsinline aria-hidden="true"></video></span>
+        <h2>La Roulette Pokémon</h2>
+        <p>Mon site : tire un Pokémon au hasard, remplis ton Pokédex et tente le shiny.</p>
+        <span class="tirer">Lancer la roulette</span>
+      </a>
+      <a class="jeu ondarilys" href="ondarilys/">
+        <span class="vue"><video src="img/ondarilys.mp4" poster="img/ondarilys.jpg" width="720" height="540" muted loop autoplay playsinline aria-hidden="true"></video></span>
+        <h2>Ondarilys</h2>
+        <p>Mon jeu en cours de création : capte des Ondelins et combats à deux contre deux.</p>
+        <span class="tirer">Essayer le jeu</span>
+      </a>
+    </div>
+    <ul class="reseaux">
+        <li><a href="https://www.youtube.com/@scolin100"><svg aria-hidden="true"><use href="#i-youtube"/></svg>YouTube <small>@scolin100</small></a></li>
+        <li><a href="https://www.tiktok.com/@scolin100"><svg aria-hidden="true"><use href="#i-tiktok"/></svg>TikTok <small>@scolin100</small></a></li>
+        <li><a href="https://www.instagram.com/scolin100/"><svg aria-hidden="true"><use href="#i-instagram"/></svg>Instagram <small>@scolin100</small></a></li>
+        <li><a href="https://x.com/scolin100"><svg aria-hidden="true"><use href="#i-x"/></svg>X <small>@scolin100</small></a></li>
+        <li><a href="https://streamlabs.com/scolin100/tip"><svg aria-hidden="true"><use href="#i-don"/></svg>Faire un don <small>Streamlabs</small></a></li>
+      </ul>
+    <footer><p>Site personnel de scolin100, hébergé par GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Pendant un live, le lecteur Twitch s'affiche ici et peut déposer ses propres cookies.</p></footer>
+  </div>
+</section>
+
+<script>
+(function () {
+  var local = /^(localhost|127\.0\.0\.1|)$/.test(location.hostname);
+  // Essai du mode « en direct » avec une autre chaîne : seulement sur l'ordinateur, jamais en ligne.
+  var CHAINE = (local && new URLSearchParams(location.search).get('chaine')) || 'scolin100';
+  var $ = function (id) { return document.getElementById(id); };
+  var titre = document.title, lecteur = null, enDirect = false, pasAvant = 0;
+
+  // Twitch sert un aperçu pendant un live et une redirection le reste du temps.
+  function apercu() { return 'https://static-cdn.jtvnw.net/previews-ttv/live_user_' + encodeURIComponent(CHAINE.toLowerCase()) + '-1280x720.jpg'; }
+
+  function verifier() {
+    if (enDirect || document.hidden || Date.now() < pasAvant) return;
+    fetch(apercu(), { redirect: 'manual', cache: 'no-cache' })
+      .then(function (r) { if (r.type !== 'opaqueredirect' && r.ok) afficher(true); })
+      .catch(function () {});   // sans réponse : on garde l'affichage hors ligne
+  }
+
+  function afficher(oui) {
+    if (oui === enDirect) return;
+    enDirect = oui;
+    document.body.classList.toggle('direct', oui);
+    $('logo').hidden = oui;
+    $('ecran').hidden = !oui;
+    $('etat').textContent = oui ? 'En direct maintenant' : 'Pas de live en ce moment';
+    $('action').textContent = oui ? 'Rejoindre le live' : 'Voir ma chaîne Twitch';
+    document.title = oui ? 'En direct | scolin100' : titre;
+    if (oui) { $('ecran').style.backgroundImage = 'url("' + apercu() + '")'; chargerLecteur(); }
+    else { $('lecteur').textContent = ''; lecteur = null; }
+  }
+
+  function chargerLecteur() {
+    if (!location.hostname) return;   // page ouverte en double-clic : Twitch refuse son lecteur, l'aperçu reste affiché
+    if (window.Twitch && Twitch.Player) return creer();
+    var s = document.createElement('script');
+    s.src = 'https://player.twitch.tv/js/embed/v1.js';
+    s.onload = creer;           // bloqué par le navigateur : l'aperçu du live reste affiché
+    document.head.appendChild(s);
+  }
+
+  function creer() {
+    if (!enDirect || lecteur) return;
+    lecteur = new Twitch.Player('lecteur', { channel: CHAINE, parent: [location.hostname], width: '100%', height: '100%', muted: true, autoplay: true });
+    lecteur.addEventListener(Twitch.Player.OFFLINE, function () {
+      pasAvant = Date.now() + 10 * 60000;   // l'aperçu survit quelques minutes à la fin du live
+      afficher(false);
+    });
+  }
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+
+  verifier();
+  setInterval(verifier, 90000);
+  document.addEventListener('visibilitychange', verifier);
+})();
+</script>
+</body>
+</html>
